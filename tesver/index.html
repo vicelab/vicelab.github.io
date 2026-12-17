@@ -6,9 +6,7 @@
 #   VICELAB.NET, Research Lab of Professor Joshua H. Viers             #
 #   Hosted via Github Pages (github.com/vicelab)                       #
 #                                                                      #
-#   This site is built using HTML, with jQuery as a light-weight CMS.  #
-#                                                                      #
-#   TESVER project page — Eg-Uur taimen eDNA expedition.               #
+#   TESVER project page — Eg-Uur taimen eDNA / riverscape expedition.  #
 #                                                                      #
 ########################################################################
 
@@ -21,129 +19,107 @@
 	</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<meta name="description" content="TESVER — the Taimen eDNA Expedition for Sensing Vulnerability and Ecosystem Resilience: eDNA, food webs, and landscape change in Mongolia's Eg-Uur watershed." />
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800;900&family=Source+Sans+Pro:ital,wght@0,400;0,600;0,700;1,400&display=swap" />
+	<meta name="description" content="TESVER — the Taimen eDNA Expedition for Sensing Vulnerability and Ecosystem Resilience. Riverscape dynamics, remote sensing, and eDNA for taimen conservation in Mongolia's Eg-Uur basin." />
 	<link rel="stylesheet" href="../assets/css/main.css" />
 	<style>
 		/* ---------- TESVER scoped brand styles ---------- */
 		:root{
-			--tv-navy:#11294B; --tv-navy2:#1B3A63; --tv-teal:#1F9AA0; --tv-teald:#157F86;
-			--tv-gold:#CDA94A; --tv-goldd:#B5862F; --tv-cream:#F6F1E4; --tv-ink:#26303C; --tv-mute:#5A6675;
+			--tv-navy:#11294B; --tv-navy2:#1B3A63; --tv-ink:#2A333F; --tv-mute:#6B7684;
+			--tv-teal:#1F9AA0; --tv-teald:#157F86; --tv-gold:#C99A3F; --tv-goldd:#A67C2B;
+			--tv-cream:#F7F3E9; --tv-line:#E7E2D5;
 		}
-		.tv{ color:var(--tv-ink); font-family:"Source Sans Pro",Helvetica,sans-serif; }
+		.tv{ color:var(--tv-ink); font-family:"Source Sans Pro",Helvetica,sans-serif; line-height:1.6; }
 		.tv h1,.tv h2,.tv h3,.tv .tv-word{ font-family:"Raleway","Source Sans Pro",sans-serif; }
+		.tv a{ color:var(--tv-teald); }
+		.tv .kick{ color:var(--tv-teald); font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+			font-size:.72em; margin:0 0 .5em; }
+		.tv section.blk{ margin:3.2em 0; }
+		.tv h2.hd{ font-size:1.6em; font-weight:800; color:var(--tv-navy); margin:0 0 .5em; line-height:1.2; }
 
 		/* HERO */
-		.tv-hero{
-			background:var(--tv-navy);
-			background-image:radial-gradient(120% 130% at 12% 18%, #1B3A63 0%, #11294B 55%, #0d2138 100%);
-			border-radius:8px; color:#fff; padding:2.4em 2.2em; margin-bottom:2em;
-			display:flex; gap:2em; align-items:center; flex-wrap:wrap;
-			box-shadow:0 10px 34px -10px rgba(0,0,0,.5);
-		}
-		.tv-hero .tv-crest{ flex:0 0 220px; max-width:220px; }
-		.tv-hero .tv-crest svg,.tv-hero .tv-crest img{ width:100%; height:auto; display:block; border-radius:8px;
-			filter:drop-shadow(0 6px 16px rgba(0,0,0,.4)); }
-		.tv-hero .tv-head{ flex:1 1 360px; }
-		.tv-word{ font-size:3.6em; font-weight:900; letter-spacing:.12em; line-height:1; color:#fff; margin:0; }
-		.tv-expansion{ color:var(--tv-teal); font-weight:800; letter-spacing:.04em; font-size:1.02em;
-			text-transform:uppercase; margin:.75em 0 .3em; }
-		.tv-subtitle{ color:#D8E0EC; font-style:italic; font-size:1.05em; margin-bottom:1em; }
-		.tv-tag{ display:inline-block; background:var(--tv-gold); color:var(--tv-navy);
-			font-weight:800; letter-spacing:.06em; padding:.55em 1.1em; border-radius:24px; font-size:.82em; }
+		.tv-hero{ background:var(--tv-navy);
+			background-image:radial-gradient(130% 150% at 14% 15%, #21456f 0%, #11294B 55%, #0b1d35 100%);
+			border-radius:10px; color:#fff; padding:2.6em 2.4em; display:flex; gap:2.2em; align-items:center;
+			flex-wrap:wrap; }
+		.tv-hero .crest{ flex:0 0 190px; max-width:190px; }
+		.tv-hero .crest img{ width:100%; height:auto; display:block;
+			filter:drop-shadow(0 8px 20px rgba(0,0,0,.45)); }
+		.tv-hero .head{ flex:1 1 360px; }
+		.tv-word{ font-size:3.5em; font-weight:900; letter-spacing:.14em; line-height:1; margin:0; color:#fff; }
+		.tv-xp{ color:#CFE3E4; font-weight:700; font-size:1.02em; margin:.8em 0 .15em; letter-spacing:.01em; }
+		.tv-sub{ color:#A9B6C7; font-size:1em; margin:0 0 1em; }
+		.tv-tagline{ color:var(--tv-gold); font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+			font-size:.78em; }
 
-		/* LEADS */
-		.tv-leads{ display:flex; gap:1.6em; flex-wrap:wrap; align-items:center;
-			margin-top:1.6em; padding-top:1.3em; border-top:1px solid rgba(255,255,255,.18); }
-		.tv-leads .lbl{ color:var(--tv-gold); font-weight:800; letter-spacing:.18em; font-size:.7em;
-			text-transform:uppercase; }
-		.tv-lead{ display:flex; align-items:center; gap:.6em; }
-		.tv-lead .badge{ width:42px; height:42px; border-radius:6px; display:flex; align-items:center;
-			justify-content:center; font-weight:900; font-size:1.5em; line-height:1; }
-		.tv-lead .ucm{ background:#fff; }
-		.tv-lead .ucm .m1{ background:linear-gradient(90deg,#002856 0,#002856 50%,#DAA900 50%,#DAA900 100%);
-			-webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
-		.tv-lead .unr{ background:#01193F; border:2px solid #5B8FD6; color:#fff; font-family:"Times New Roman",serif; }
-		.tv-lead .ucsc{ background:#003C6C; border:2px solid #FDC700; color:#FDC700; font-family:"Times New Roman",serif; }
-		.tv-lead .edx{ background:#0E7C61; border:2px solid #16B187; color:#fff; font-size:.6em; font-weight:800;
-			letter-spacing:.02em; }
-		.tv-leads .lbl-partner{ color:#AEB9C8; }
-		a.tv-lead-link{ text-decoration:none; color:inherit; border:0; }
-		a.tv-lead-link:hover .nm b{ color:var(--tv-teal); }
-		.tv-lead .nm{ line-height:1.15; } .tv-lead .nm b{ color:#fff; font-size:.95em; }
-		.tv-lead .nm small{ color:#AEB9C8; font-size:.72em; letter-spacing:.06em; }
-
-		/* SECTIONS */
-		.tv-sec{ margin:2.4em 0; }
-		.tv-sec > h2{ font-size:1.7em; font-weight:900; color:var(--tv-navy); margin:0 0 .15em; }
-		.tv-kicker{ color:var(--tv-teald); font-weight:800; letter-spacing:.14em; text-transform:uppercase;
-			font-size:.72em; margin-bottom:.5em; }
-		.tv-lede{ font-size:1.12em; line-height:1.6; }
-		.tv-lede .em{ color:var(--tv-navy); font-weight:700; }
+		/* LEDE */
+		.tv-lede{ font-size:1.2em; line-height:1.6; color:var(--tv-ink); margin:0; }
+		.tv-lede b{ color:var(--tv-navy); }
 		.tv-mn{ color:var(--tv-teald); font-style:italic; }
 
-		/* PILLAR CARDS */
-		.tv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.1em; margin-top:1.2em; }
-		.tv-card{ background:#F2F8F8; border:1px solid #D6EAEA; border-radius:8px; padding:1.2em 1.3em; }
-		.tv-card.ask{ background:#FBF4E4; border-color:#EAD9AE; }
-		.tv-card h3{ font-size:.82em; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
-			color:var(--tv-teald); margin:0 0 .55em; display:flex; align-items:center; gap:.5em; }
-		.tv-card.ask h3{ color:var(--tv-goldd); }
-		.tv-card h3::before{ content:""; width:9px; height:9px; border-radius:50%;
-			background:var(--tv-teald); display:inline-block; }
-		.tv-card.ask h3::before{ background:var(--tv-goldd); }
-		.tv-card p{ margin:0; line-height:1.55; font-size:.97em; }
-		.tv-card p b{ color:var(--tv-navy); }
+		/* STAT STRIP */
+		.tv-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.4em; margin:2.4em 0;
+			padding:1.5em 0; border-top:1px solid var(--tv-line); border-bottom:1px solid var(--tv-line); }
+		.tv-stat .big{ font-family:"Raleway",sans-serif; font-weight:900; color:var(--tv-teald);
+			font-size:1.7em; line-height:1.05; }
+		.tv-stat .lab{ color:var(--tv-mute); font-size:.85em; margin-top:.25em; }
 
-		/* ITINERARY */
-		.tv-days{ display:grid; grid-template-columns:repeat(2,1fr); gap:.5em .9em; margin-top:1.1em;
-			counter-reset:day; }
-		.tv-day{ display:flex; gap:.7em; align-items:flex-start; padding:.5em .2em;
-			border-bottom:1px solid #ECE7DA; }
-		.tv-day .n{ flex:0 0 1.9em; height:1.9em; border-radius:50%; background:var(--tv-navy); color:#fff;
-			font-weight:800; font-size:.8em; display:flex; align-items:center; justify-content:center; }
-		.tv-day .t{ font-size:.95em; line-height:1.35; }
-		.tv-day .t b{ color:var(--tv-navy); }
+		/* METHOD CARDS */
+		.tv-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1.3em; }
+		.tv-card{ border:1px solid var(--tv-line); border-radius:9px; padding:1.4em 1.5em; background:#fff; }
+		.tv-card h3{ font-size:1.12em; font-weight:800; color:var(--tv-navy); margin:0 0 .4em;
+			display:flex; align-items:center; gap:.55em; }
+		.tv-card h3 .dot{ width:10px; height:10px; border-radius:50%; background:var(--tv-teal); flex:0 0 auto; }
+		.tv-card p{ margin:0; font-size:.98em; color:var(--tv-ink); }
+		.tv-card p .q{ color:var(--tv-navy); font-weight:700; }
 
-		/* METHODS / TWO COL */
-		.tv-two{ display:grid; grid-template-columns:1fr 1fr; gap:1.4em; margin-top:1.1em; }
-		.tv-panel{ border:1px solid #E2DED0; border-radius:8px; padding:1.2em 1.3em; background:#FCFBF6; }
-		.tv-panel h3{ color:var(--tv-navy); font-size:1.05em; font-weight:800; margin:0 0 .5em; }
-		.tv-panel ul{ list-style:none; margin:0; padding:0; }
-		.tv-panel li{ position:relative; padding-left:1.2em; margin-bottom:.45em; line-height:1.45; font-size:.96em; }
-		.tv-panel li::before{ content:""; position:absolute; left:0; top:.55em; width:6px; height:6px;
-			border-radius:50%; background:var(--tv-teal); }
+		/* DATASET CHIPS */
+		.tv-chips{ display:flex; flex-wrap:wrap; gap:.55em; margin-top:1.1em; }
+		.tv-chip{ background:var(--tv-cream); border:1px solid var(--tv-line); color:var(--tv-ink);
+			border-radius:20px; padding:.4em .95em; font-size:.85em; font-weight:600; }
 
-		/* UNR lineage */
-		.tv-lineage{ background:var(--tv-cream); border-radius:8px; padding:1.6em 1.7em;
-			border-left:none; }
-		.tv-lineage h2{ color:var(--tv-navy); }
-		.tv-stats{ display:flex; gap:2em; flex-wrap:wrap; margin-top:1em; }
-		.tv-stat .big{ font-size:2.2em; font-weight:900; color:var(--tv-teald); line-height:1; font-family:"Raleway",sans-serif; }
-		.tv-stat .lab{ font-size:.82em; color:var(--tv-mute); font-weight:600; }
+		/* RIGOR BAND */
+		.tv-rigor{ background:var(--tv-navy); border-radius:10px; color:#fff; padding:2.2em 2.3em;
+			display:flex; gap:2em; align-items:center; flex-wrap:wrap; }
+		.tv-rigor .num{ font-family:"Raleway",sans-serif; font-weight:900; font-size:3.2em; color:var(--tv-gold);
+			line-height:1; flex:0 0 auto; }
+		.tv-rigor .txt{ flex:1 1 340px; }
+		.tv-rigor .txt h2{ color:#fff; font-size:1.4em; font-weight:800; margin:0 0 .35em; }
+		.tv-rigor .txt p{ color:#C7D2E0; margin:0; font-size:1em; }
 
-		/* deliverables */
-		.tv-deliv{ display:grid; grid-template-columns:repeat(5,1fr); gap:.8em; margin-top:1.1em; }
-		.tv-deliv .d{ text-align:center; padding:1em .6em; background:#F2F8F8; border-radius:8px;
-			border:1px solid #D6EAEA; }
-		.tv-deliv .d .num{ font-family:"Raleway",sans-serif; font-weight:900; color:var(--tv-gold); font-size:1.4em; }
-		.tv-deliv .d .lab{ font-size:.82em; line-height:1.3; color:var(--tv-ink); margin-top:.3em; }
+		/* FIELD SEASON */
+		.tv-season{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.3em; }
+		.tv-season .it{ border-left:3px solid var(--tv-gold); padding:.1em 0 .1em 1em; }
+		.tv-season .it h3{ font-size:1em; color:var(--tv-navy); font-weight:800; margin:0 0 .25em; }
+		.tv-season .it p{ margin:0; font-size:.94em; color:var(--tv-ink); }
 
-		/* CTA */
-		.tv-cta{ background:var(--tv-navy); border-radius:8px; padding:1.7em 1.8em; color:#fff;
-			display:flex; justify-content:space-between; align-items:center; gap:1.5em; flex-wrap:wrap; margin-top:2.4em; }
-		.tv-cta .q{ font-family:"Raleway",sans-serif; font-weight:800; font-size:1.3em; }
-		.tv-cta .q small{ display:block; font-weight:400; font-size:.62em; color:#C9D3E2; margin-top:.3em; font-family:"Source Sans Pro",sans-serif; }
-		.tv-cta a.btn{ background:var(--tv-gold); color:var(--tv-navy); font-weight:800; padding:.7em 1.4em;
-			border-radius:26px; text-decoration:none; letter-spacing:.03em; white-space:nowrap; }
+		/* LEADS + CTA */
+		.tv-leads{ display:flex; gap:2em; flex-wrap:wrap; align-items:center; margin-top:1.2em; }
+		.tv-lead{ display:flex; align-items:center; gap:.65em; }
+		.tv-lead .badge{ width:46px; height:46px; border-radius:7px; display:flex; align-items:center;
+			justify-content:center; font-weight:900; font-size:1.6em; line-height:1; flex:0 0 auto; }
+		.tv-lead .ucm{ background:#fff; border:1px solid var(--tv-line); }
+		.tv-lead .ucm .m{ background:linear-gradient(90deg,#002856 0,#002856 50%,#DAA900 50%,#DAA900 100%);
+			-webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+		.tv-lead .unr{ background:#01193F; border:2px solid #5B8FD6; color:#fff; font-family:"Times New Roman",serif; }
+		.tv-lead .nm{ line-height:1.2; } .tv-lead .nm b{ color:var(--tv-navy); }
+		.tv-lead .nm small{ color:var(--tv-mute); font-size:.78em; letter-spacing:.04em; }
+
+		.tv-cta{ background:var(--tv-cream); border:1px solid var(--tv-line); border-radius:10px;
+			padding:1.7em 1.9em; display:flex; justify-content:space-between; align-items:center; gap:1.4em;
+			flex-wrap:wrap; }
+		.tv-cta .q{ font-family:"Raleway",sans-serif; font-weight:800; font-size:1.25em; color:var(--tv-navy); }
+		.tv-cta .q small{ display:block; font-weight:400; font-family:"Source Sans Pro",sans-serif;
+			font-size:.62em; color:var(--tv-mute); margin-top:.3em; }
+		.tv-cta a.btn{ background:var(--tv-navy); color:#fff; font-weight:700; padding:.75em 1.5em;
+			border-radius:26px; text-decoration:none; white-space:nowrap; }
+
+		.tv-note{ color:var(--tv-mute); font-size:.85em; font-style:italic; margin-top:2.4em; }
 
 		@media (max-width:736px){
-			.tv-grid,.tv-two,.tv-days{ grid-template-columns:1fr; }
-			.tv-deliv{ grid-template-columns:1fr 1fr; }
+			.tv-grid,.tv-season,.tv-stats{ grid-template-columns:1fr; }
+			.tv-stats{ grid-template-columns:1fr 1fr; }
 			.tv-word{ font-size:2.6em; }
-			.tv-hero{ padding:1.6em; }
+			.tv-hero,.tv-rigor{ padding:1.6em; }
 		}
 	</style>
 </head>
@@ -186,185 +162,150 @@
 
 					<!-- HERO -->
 					<div class="tv-hero">
-						<div class="tv-crest">
+						<div class="crest">
 							<img src="../images/tesver/logo.png" alt="TESVER taimen crest"
-								onerror="this.onerror=null; this.src='../images/tesver/crest.svg';" />
+								onerror="this.onerror=function(){this.onerror=null;this.src='../images/tesver/crest.svg'};this.src='../images/tesver/logo.jpg'" />
 						</div>
-						<div class="tv-head">
+						<div class="head">
 							<p class="tv-word">TESVER</p>
-							<p class="tv-expansion">Taimen eDNA Expedition for Sensing Vulnerability &amp; Ecosystem Resilience</p>
-							<p class="tv-subtitle">eDNA, food webs, and landscape change in Mongolia's Eg-Uur watershed</p>
-							<span class="tv-tag">WHAT MAKES A TAIMEN RIVER ENDURE?</span>
-
-							<div class="tv-leads">
-								<span class="lbl">Collaborating&nbsp;Institutions</span>
-								<div class="tv-lead">
-									<span class="badge unr">N</span>
-									<span class="nm"><b>University of Nevada, Reno</b><br><small>GLOBAL&nbsp;WATER&nbsp;CENTER</small></span>
-								</div>
-								<div class="tv-lead">
-									<span class="badge ucm"><span class="m1">M</span></span>
-									<span class="nm"><b>UC&nbsp;Merced</b><br><small>SECURE&nbsp;WATER&nbsp;FUTURE</small></span>
-								</div>
-								<div class="tv-lead">
-									<span class="badge ucsc">S</span>
-									<span class="nm"><b>UC&nbsp;Santa&nbsp;Cruz</b><br><small>University of California, Santa Cruz</small></span>
-								</div>
-								<span class="lbl lbl-partner">Platform&nbsp;Partner</span>
-								<a class="tv-lead tv-lead-link" href="https://www.ednaexplorer.org/" target="_blank" rel="noopener">
-									<span class="badge edx">eDNA</span>
-									<span class="nm"><b>eDNA&nbsp;Explorer</b><br><small>DATA&nbsp;&amp;&nbsp;ANALYSIS&nbsp;PLATFORM</small></span>
-								</a>
-							</div>
+							<p class="tv-xp">Taimen eDNA Expedition for Sensing Vulnerability &amp; Ecosystem Resilience</p>
+							<p class="tv-sub">Riverscape dynamics and taimen conservation in Mongolia's Eg-Uur basin</p>
+							<span class="tv-tagline">What makes a taimen river endure?</span>
 						</div>
 					</div>
 
-					<!-- OVERVIEW -->
-					<div class="tv-sec">
+					<!-- LEDE -->
+					<section class="blk">
 						<p class="tv-lede">
-							<b>TESVER</b> is a field campaign to Mongolia's <span class="em">Eg-Uur watershed</span> &mdash; one of
-							the last intact cold-water river systems on Earth and a global stronghold for <span class="em">taimen</span>
-							(<em>Hucho taimen</em>), the &ldquo;river wolf&rdquo; and apex indicator of watershed integrity. The name comes
-							from the Mongolian <span class="tv-mn">&#1090;&#1101;&#1089;&#1074;&#1101;&#1088; / tesver</span> &mdash; endurance &mdash; and frames
-							the project's central question: <span class="em">what allows a wild river system to persist?</span> By pairing
-							environmental DNA, aquatic food-web sampling, and satellite-based geospatial modeling, TESVER maps the aquatic
-							community and the conditions that sustain it.
+							TESVER is a VICE Lab field-science program studying how <b>riverscape dynamism</b> shapes habitat
+							for <b>taimen</b> (<em>Hucho taimen</em>), the &ldquo;river wolf&rdquo; and apex indicator of
+							cold-water river health. Across Mongolia's Eg-Uur basin &mdash; the upper watershed of Lake Baikal
+							&mdash; the project integrates terrain and hydrography, geomorphic process analysis, multi-year
+							satellite remote sensing, and environmental DNA into a reproducible foundation for conservation
+							planning. The name comes from the Mongolian <span class="tv-mn">&#1090;&#1101;&#1089;&#1074;&#1101;&#1088; / tesver</span> &mdash; endurance.
 						</p>
-					</div>
+					</section>
 
-					<!-- WHY THE RIVER WOLF -->
-					<div class="tv-sec">
-						<div class="tv-kicker">The Premise &mdash; the River Wolf</div>
-						<h2>An apex predator as a proxy for whole-ecosystem health</h2>
-						<p class="tv-lede">
-							Taimen are the world's largest salmonid, long-lived apex river predators that occur at very low density &mdash; often
-							just a few individuals per river mile &mdash; and depend on cold, clear, highly oxygenated water. Listed as
-							<b>Vulnerable</b> on the IUCN Red List, they are sensitive to shifts in temperature, water quality, and flow, so
-							their persistence is a useful indicator for the condition of the entire aquatic food web. To sustain the river wolf, a river must sustain cold water,
-							connected channels, productive prey, riparian inputs, refugia, and freedom from disturbance. TESVER's question is
-							therefore practical: <span class="em">what does the river wolf need in order for the river itself to endure?</span>
-						</p>
-					</div>
-
-					<!-- PILLARS -->
-					<div class="tv-sec">
-						<div class="tv-kicker">The Opportunity</div>
-						<h2>What, why now, partnership, and the ask</h2>
-						<div class="tv-grid">
-							<div class="tv-card">
-								<h3>The What</h3>
-								<p>A 10-day expedition sampling <b>24&ndash;30 sites</b> across the Eg, Uur, their confluence, and tributary
-									refugia. eDNA (water + sediment), macroinvertebrate and habitat surveys, and remote sensing combine to map the
-									food web that sustains taimen and the cold-water assemblage.</p>
-							</div>
-							<div class="tv-card">
-								<h3>Why Now</h3>
-								<p>The Eg-Uur is still intact &mdash; but riparian degradation, grazing, warming, and access pressure are
-									accelerating. eDNA and remote sensing make a non-invasive, repeatable baseline feasible, and a baseline only
-									has value if captured <b>before</b> the system shifts.</p>
-							</div>
-							<div class="tv-card">
-								<h3>The Partnership</h3>
-								<p>Uniting the <b>Global Water Center</b> at the <b>University of Nevada, Reno</b>, <b>Secure Water Future</b> at
-									<b>UC Merced</b>, and <b>UC Santa Cruz</b> &mdash; with Mongolian institutional partners, rangers, and local
-									communities &mdash; joining molecular and remote-sensing science with on-the-ground stewardship.</p>
-							</div>
-							<div class="tv-card ask">
-								<h3>The Ask</h3>
-								<p>Co-sponsorship to carry the expedition from design to deployment &mdash; backing for the campaign and its
-									<b>five deliverables</b>: eDNA baseline atlas, food-web synthesis, landscape-change assessment, reach-scale
-									conservation priority map, and a repeatable monitoring protocol.</p>
-							</div>
-						</div>
-					</div>
-
-					<!-- ITINERARY -->
-					<div class="tv-sec">
-						<div class="tv-kicker">Field Plan</div>
-						<h2>A 10-day sampling network</h2>
-						<div class="tv-days">
-							<div class="tv-day"><span class="n">1</span><span class="t"><b>Arrival &amp; permits.</b> Partner alignment, export rules, safety plan, site map.</span></div>
-							<div class="tv-day"><span class="n">2</span><span class="t"><b>Mobilize to base.</b> Gear checks; stand up the QA/QC and decontamination station.</span></div>
-							<div class="tv-day"><span class="n">3</span><span class="t"><b>Reconnaissance.</b> Calibrate protocol at the confluence; time both crews.</span></div>
-							<div class="tv-day"><span class="n">4</span><span class="t"><b>Upper Eg gradient.</b> 4&ndash;5 sites across riffle/run/pool and riparian contrasts.</span></div>
-							<div class="tv-day"><span class="n">5</span><span class="t"><b>Uur gradient.</b> 4&ndash;5 sites; tributary inputs and prey-production habitat.</span></div>
-							<div class="tv-day"><span class="n">6</span><span class="t"><b>Confluence intensive.</b> Above/within/below + macroinverts + geomorphic mapping.</span></div>
-							<div class="tv-day"><span class="n">7</span><span class="t"><b>Lower Eg.</b> 4&ndash;5 remote-sensing&ndash;selected cumulative-impact sites.</span></div>
-							<div class="tv-day"><span class="n">8</span><span class="t"><b>Tributaries &amp; refugia.</b> Backwaters, spring-fed margins, sediment DNA archives.</span></div>
-							<div class="tv-day"><span class="n">9</span><span class="t"><b>Gap-fill &amp; validation.</b> Resample sentinels; review priorities with partners.</span></div>
-							<div class="tv-day"><span class="n">10</span><span class="t"><b>Demobilize.</b> Finalize metadata, cold chain, and triple-redundant backups.</span></div>
-						</div>
+					<!-- STUDY AREA STATS -->
+					<div class="tv-stats">
+						<div class="tv-stat"><div class="big">Eg-Uur</div><div class="lab">basin, northern Mongolia</div></div>
+						<div class="tv-stat"><div class="big">9,556 km&sup2;</div><div class="lab">riverscape analysis extent</div></div>
+						<div class="tv-stat"><div class="big">Lake&nbsp;Baikal</div><div class="lab">downstream watershed</div></div>
+						<div class="tv-stat"><div class="big">36%</div><div class="lab">within Lake Hövsgöl National Park</div></div>
 					</div>
 
 					<!-- METHODS -->
-					<div class="tv-sec">
-						<div class="tv-kicker">Methods</div>
-						<h2>From river DNA to satellite</h2>
-						<div class="tv-two">
-							<div class="tv-panel">
-								<h3>Molecular &mdash; eDNA metabarcoding</h3>
-								<ul>
-									<li><b>12S</b> fish/vertebrate (MiFish-style) &mdash; taimen, lenok, grayling, forage fish</li>
-									<li><b>16S</b> vertebrate &mdash; amphibians, mammals, birds using river margins</li>
-									<li><b>COI</b> metazoan &mdash; macroinvertebrates and food-web components</li>
-									<li>Optional <b>18S</b> and a custom taimen-specific qPCR/ddPCR assay (in development)</li>
-									<li>Paired with guild assignment, habitat data, and local ecological knowledge</li>
-									<li>Data processed and shared via the <b>eDNA&nbsp;Explorer</b> platform</li>
-								</ul>
+					<section class="blk">
+						<p class="kick">What we're building</p>
+						<h2 class="hd">Four integrated layers, one riverscape picture</h2>
+						<div class="tv-grid">
+							<div class="tv-card">
+								<h3><span class="dot"></span>Terrain &amp; hydrography</h3>
+								<p>A clean elevation and river-network foundation: a Copernicus GLO-30 digital elevation model
+									rebuilt in a single map projection, a DEM-derived channel network, and basin hydrography, climate,
+									and geology compiled as consistent covariates.</p>
 							</div>
-							<div class="tv-panel">
-								<h3>Geospatial &mdash; remote sensing</h3>
-								<ul>
-									<li><b>Sentinel-2</b> &mdash; riparian vegetation, water, and land cover</li>
-									<li><b>Harmonized Landsat-Sentinel</b> &mdash; multi-year change and thermal exposure</li>
-									<li><b>JRC Global Surface Water</b> &mdash; hydrologic persistence and refugia</li>
-									<li>DEM-derived confinement, sinuosity, and channel complexity</li>
-									<li>Models: occupancy, beta diversity, random forest / BRT, NMDS&nbsp;/&nbsp;dbRDA</li>
-								</ul>
+							<div class="tv-card">
+								<h3><span class="dot"></span>Geomorphic riverscape</h3>
+								<p>Valley floors, transects, valley width, sinuosity, and channel-belt metrics derived reach by reach,
+									then used to characterize <span class="q">functional process zones</span> &mdash; how the river's physical
+									template changes along its length.</p>
+							</div>
+							<div class="tv-card">
+								<h3><span class="dot"></span>Satellite remote sensing</h3>
+								<p>A multi-year riverscape time series of water, exposed sediment, and vegetation from Sentinel-2 and
+									Landsat, combined with AlphaEarth satellite embeddings to map year-to-year change and habitat
+									complexity.</p>
+							</div>
+							<div class="tv-card">
+								<h3><span class="dot"></span>eDNA &amp; sampling design</h3>
+								<p>Environment-stratified candidate sites and reach-scale geomorphic zones around the Eg-Uur confluence,
+									packaged as field-ready waypoints &mdash; building on prior UNR eDNA sampling to target the
+									conditions that sustain taimen.</p>
 							</div>
 						</div>
-					</div>
+					</section>
 
-					<!-- UNR LINEAGE -->
-					<div class="tv-sec tv-lineage">
-						<div class="tv-kicker">Building On Over 15 Years Of Fieldwork</div>
-						<h2>A continuation, not a cold start</h2>
-						<p class="tv-lede">
-							TESVER extends a continuous longitudinal study led by <b>University of Nevada, Reno</b> biologists on the Eg-Uur
-							in northern Mongolia &mdash; part of the Selenge basin that drains north into Russia's Lake Baikal. That work
-							established taimen as an apex bio-indicator and the
-							scientific and community foundation TESVER builds on: rigorous catch-and-release population dynamics, non-lethal
-							genomics, and a deliberate transition toward non-invasive eDNA. It also paired biological monitoring with cultural
-							restoration and capacity-building &mdash; training local youth into lead fish biologists and shifting attitudes from
-							trophy harvest toward stewardship of the river's ecological value.
-						</p>
-						<div class="tv-stats">
-							<div class="tv-stat"><div class="big">15+&nbsp;yrs</div><div class="lab">longitudinal monitoring</div></div>
-							<div class="tv-stat"><div class="big">up&nbsp;to&nbsp;~2&nbsp;m</div><div class="lab">apex taimen, world's largest salmonid</div></div>
-							<div class="tv-stat"><div class="big">Lake&nbsp;Baikal</div><div class="lab">downstream (Selenge basin)</div></div>
+					<!-- DATASETS -->
+					<section class="blk">
+						<p class="kick">Data foundation</p>
+						<h2 class="hd">Open, documented datasets</h2>
+						<div class="tv-chips">
+							<span class="tv-chip">Copernicus GLO-30 DEM</span>
+							<span class="tv-chip">HydroRIVERS / HydroBASINS</span>
+							<span class="tv-chip">CHELSA climate</span>
+							<span class="tv-chip">GLiM lithology</span>
+							<span class="tv-chip">ESA WorldCover</span>
+							<span class="tv-chip">JRC Global Surface Water</span>
+							<span class="tv-chip">WDPA protected areas</span>
+							<span class="tv-chip">Sentinel-2</span>
+							<span class="tv-chip">Landsat / HLS</span>
+							<span class="tv-chip">AlphaEarth embeddings</span>
 						</div>
-					</div>
+					</section>
 
-					<!-- DELIVERABLES -->
-					<div class="tv-sec">
-						<div class="tv-kicker">Outputs</div>
-						<h2>Five conservation-planning deliverables</h2>
-						<div class="tv-deliv">
-							<div class="d"><div class="num">1</div><div class="lab">eDNA baseline atlas</div></div>
-							<div class="d"><div class="num">2</div><div class="lab">Food-web synthesis</div></div>
-							<div class="d"><div class="num">3</div><div class="lab">Landscape-change assessment</div></div>
-							<div class="d"><div class="num">4</div><div class="lab">Reach-scale priority map</div></div>
-							<div class="d"><div class="num">5</div><div class="lab">Repeatable monitoring protocol</div></div>
+					<!-- RIGOR -->
+					<section class="blk">
+						<div class="tv-rigor">
+							<div class="num">150+</div>
+							<div class="txt">
+								<h2>Open and reproducible by design</h2>
+								<p>Every derived product traces to a dated, append-only decision log recording what was done, why,
+									the evidence behind it, and the alternatives rejected &mdash; including transparent retractions when
+									the evidence did not hold. Analyses use spatially-blocked cross-validation and a pre-specified
+									inferential framework.</p>
+							</div>
 						</div>
-					</div>
+					</section>
+
+					<!-- FIELD SEASON -->
+					<section class="blk">
+						<p class="kick">2026 field season</p>
+						<h2 class="hd">From analysis to the riverbank</h2>
+						<div class="tv-season">
+							<div class="it">
+								<h3>Site selection</h3>
+								<p>Reach-scale geomorphic zones within 40 km of the Eg-Uur confluence, filtered to a minimum catchment
+									size for comparable, meaningful habitat.</p>
+							</div>
+							<div class="it">
+								<h3>Field handoff</h3>
+								<p>~100 candidate waypoints prepared for Garmin and Kestrel field units, with GPX packages and a
+									boat-based access plan near the legacy reaches.</p>
+							</div>
+							<div class="it">
+								<h3>Continuity</h3>
+								<p>Integrating prior UNR 2022 eDNA positions so the 2026 campaign extends an existing record rather than
+									starting fresh.</p>
+							</div>
+						</div>
+					</section>
+
+					<!-- LEADS -->
+					<section class="blk">
+						<p class="kick">Expedition leads</p>
+						<div class="tv-leads">
+							<div class="tv-lead">
+								<span class="badge ucm"><span class="m">M</span></span>
+								<span class="nm"><b>UC&nbsp;Merced</b><br><small>VICE Lab &middot; University of California, Merced</small></span>
+							</div>
+							<div class="tv-lead">
+								<span class="badge unr">N</span>
+								<span class="nm"><b>University of Nevada, Reno</b><br><small>at Lake Tahoe</small></span>
+							</div>
+						</div>
+					</section>
 
 					<!-- CTA -->
 					<div class="tv-cta">
-						<div class="q">Interested in co-sponsoring TESVER?
+						<div class="q">Interested in collaborating or supporting TESVER?
 							<small>Partnership, fieldwork, and data inquiries welcome.</small>
 						</div>
 						<a class="btn" href="mailto:jviers@ucmerced.edu?subject=TESVER%20Expedition">Contact the team &rarr;</a>
 					</div>
+
+					<p class="tv-note">Methods and derived products are maintained under an append-only analytical decision log;
+						details available on request.</p>
 
 				</div>
 			</article>
