@@ -21,8 +21,9 @@
 		Projects ~ VICE Lab
 	</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="../assets/css/main.css" />
+	<link rel="stylesheet" href="../assets/css/vicelab.css" />
 </head>
 
 <body class="is-preload">
@@ -80,7 +81,7 @@
 
 			<!-- Post -->
 			<article class="post">
-				<header style="border-bottom:0px; margin: -3em 0 0 0">
+				<header class="page-intro">
 					<div class="title">
 						<h2>
 							<a href="#">Projects</a>
@@ -175,9 +176,9 @@
 							$("#projects").append(
 								$.parseHTML(
 									'<article ' + tags_html + location_html + '><header><div class="title"><h2 id="' + data[i].ID + '">' + data[i].NAME + '</h2>' + tags_buttons_html + /*location_buttons_html + */ '</div><div class="meta"><time class="published">' + data[i].DATE + '</time>' + authors_html + '</div></header>' +
-									'<div style="display: block; overflow: auto">' +
-									'<img loading="lazy" style= "margin: 0 1em 1em 0; float:left; width: 35%;" class="image featured" src="/images/projects/' + data[i].ID + '.jpg" onerror="if(this.dataset.fallback){this.onerror=null;this.src=\'/images/people/no-picture.jpg\';}else{this.dataset.fallback=\'1\';this.src=\'/images/projects/' + data[i].ID + '.svg\';}" alt="' + data[i].NAME + '" />' +
-									'<p style="margin:0;">' + data[i].TEXT + '</p>' +
+									'<div class="post-body">' +
+									'<img loading="lazy" class="image featured post-thumb" src="/images/projects/' + data[i].ID + '.jpg" onerror="if(this.dataset.fallback){this.onerror=null;this.src=\'/images/people/no-picture.jpg\';}else{this.dataset.fallback=\'1\';this.src=\'/images/projects/' + data[i].ID + '.svg\';}" alt="' + data[i].NAME + '" />' +
+									'<p>' + data[i].TEXT + '</p>' +
 									'</div>' +
 									'</article>'
 								));

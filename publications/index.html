@@ -6,8 +6,9 @@
 		Publications ~ VICE Lab
 	</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="../assets/css/main.css" />
+	<link rel="stylesheet" href="../assets/css/vicelab.css" />
 </head>
 
 <body class="is-preload">
@@ -41,7 +42,7 @@
 		<div id="main">
 
 			<article class="post">
-				<header style="border-bottom:0px; margin: -3em 0 0 0">
+				<header class="page-intro">
 					<div class="title">
 						<h2>
 							<a href="#">Publications</a>
@@ -182,25 +183,25 @@
 							let citationWithoutURL = citationText.replace(url, "").trim();
 
 							citation_html =
-								`<p class="citation" style="margin:.5em 0 1em 0; font-style: italic;">` +
+								`<p class="citation">` +
 									`${escapeHTML(citationWithoutURL)} ` +
 									`<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>` +
 								`</p>`;
 						} else {
 							citation_html =
-								`<p class="citation" style="margin:.5em 0 1em 0; font-style: italic;">` +
+								`<p class="citation">` +
 									`${escapeHTML(citationText)}` +
 								`</p>`;
 						}
 }
 					$("#publications").append(`
-						<div style="margin: 0 0 2em 0;" class="post ${tags_classes.trim()} filterDiv">
-							<header style="margin:-3em 0 -1.1em 0">
+						<div class="post pub-entry ${tags_classes.trim()} filterDiv">
+							<header class="pub-header">
 								<div class="title">
 									<h3 id="${item.ID}">
 										<a href="${item.LINK}">${escapeHTML(item.NAME)}</a>
 									</h3>
-									<div class="tags-meta" style="margin-top:.5em;">${tags_buttons_html}</div>
+									<div class="tags-meta">${tags_buttons_html}</div>
 								</div>
 								<div class="meta">
 									<time class="published">${item.DATE}</time>
@@ -208,10 +209,10 @@
 								</div>
 							</header>
 							${citation_html}
-							<p style="margin:0;display:block">
+							<p class="pub-abstract">
 								<span>${escapeHTML(firstSection)}</span>
 								<span class="show" id="${item.ID}Dots">${secondSection ? '...' : ''}</span>
-								<span class="hide" style="margin:0;" id="${item.ID}ShowText">${escapeHTML(secondSection)}</span>
+								<span class="hide" id="${item.ID}ShowText">${escapeHTML(secondSection)}</span>
 								${showMoreBTN}
 							</p>
 						</div>

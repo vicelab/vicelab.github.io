@@ -1,0 +1,207 @@
+/*
+	VICE Lab site styles.
+	Loaded after main.css (the HTML5 UP "Future Imperfect" theme).
+	Put layout tweaks here instead of inline style="" attributes.
+*/
+
+/* ---------- Page intro header (Projects, News, Publications, Collaborators) ---------- */
+
+/* Keeps the theme's responsive top offset; drops the divider and bottom gap. */
+.post > header.page-intro {
+	border-bottom: 0;
+	margin-bottom: 0;
+}
+
+/* Long words in post titles (e.g. "Agriculture/Water/Energy") wrap instead of overflowing. */
+.post > header .title {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+/* At tablet widths the theme lays out date + authors in one row; let it wrap. */
+@media screen and (max-width: 980px) {
+	.post > header .meta {
+		flex-wrap: wrap;
+		row-gap: 1em;
+	}
+}
+
+/* Rows of buttons (e.g. "See Projects" + "See Pubs") wrap on narrow screens. */
+ul.actions {
+	flex-wrap: wrap;
+	row-gap: 1em;
+}
+
+/* ---------- Home page ---------- */
+
+.image.featured.shadowed {
+	box-shadow: 5px 5px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+.intro-logo {
+	height: 7.6em;
+	max-width: 100%;
+}
+
+.intro-code {
+	padding: .75em .5em;
+	font-size: .85em;
+	white-space: pre-wrap;
+}
+
+.section-flush {
+	border-top: 0;
+	margin: 0;
+	padding: 0;
+}
+
+/* ---------- Post body with a floated thumbnail (Home news, Projects, News) ---------- */
+
+.post-body {
+	display: flow-root;	/* contains the floated thumbnail */
+}
+
+.post-body > p {
+	margin: 0;
+	overflow-wrap: anywhere;	/* long URLs wrap instead of widening the page */
+}
+
+/* .image.featured.* beats the theme's .image.featured { width:100%; margin:0 0 3em } */
+.image.featured.post-thumb {
+	float: left;
+	width: 35%;
+	margin: 0 1em 1em 0;
+}
+
+.image.featured.post-thumb.small {
+	width: 25%;
+}
+
+@media screen and (max-width: 736px) {
+	.image.featured.post-thumb,
+	.image.featured.post-thumb.small {
+		float: none;
+		width: 100%;
+		margin: 0 0 1em 0;
+	}
+}
+
+/* ---------- Publications ---------- */
+
+.pub-entry {
+	margin: 0 0 2em 0;
+}
+
+.post > header.pub-header {
+	margin-bottom: .75em;
+}
+
+.pub-header .tags-meta {
+	margin-top: .5em;
+}
+
+.citation {
+	margin: .5em 0 1em 0;
+	font-style: italic;
+	overflow-wrap: anywhere;
+}
+
+.pub-abstract {
+	display: block;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* ---------- People cards ---------- */
+
+.people-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+	gap: 2em 1.5em;
+	margin: 0 0 2em 0;
+}
+
+.person-card {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	min-width: 0;
+}
+
+.person-card > a {
+	display: block;
+	width: 100%;
+	border-bottom: 0;
+}
+
+.person-card img,
+.person-card .image.featured {
+	display: block;
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	margin: 0 0 1em 0;
+}
+
+.person-card h2 {
+	margin: 0 0 .5em 0;
+}
+
+.person-card h3 {
+	margin: 0 0 .5em 0;
+}
+
+@media screen and (min-width: 981px) {
+	.people-grid {
+		grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+	}
+}
+
+.person-card .icons {
+	margin: auto 0 0 0;	/* pins icons to the bottom so rows line up */
+}
+
+@media screen and (max-width: 480px) {
+	.people-grid {
+		gap: 1.5em 1em;
+	}
+
+	.person-card h2,
+	.person-card h3 {
+		letter-spacing: 0.12em;
+	}
+}
+
+/* ---------- People modal ---------- */
+
+.image.featured.modal-photo {
+	float: left;
+	width: 25%;
+	margin: 3em;
+	box-shadow: 5px 5px 25px -5px rgba(0, 0, 0, 0.45);
+}
+
+.modal-text {
+	margin: 3em;
+	color: white;
+	overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 736px) {
+	.modal {
+		padding-top: 4.5em;
+	}
+
+	.image.featured.modal-photo {
+		float: none;
+		display: block;
+		width: 60%;
+		max-width: 16em;
+		margin: 1.5em auto;
+	}
+
+	.modal-text {
+		margin: 1.5em;
+	}
+}

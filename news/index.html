@@ -21,8 +21,9 @@
 		News ~ VICE Lab
 	</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="../assets/css/main.css" />
+	<link rel="stylesheet" href="../assets/css/vicelab.css" />
 </head>
 
 <body class="single is-preload">
@@ -80,7 +81,7 @@
 
 			<!-- Post -->
 			<article class="post">
-				<header style="border-bottom:0px; margin: -3em 0 0 0">
+				<header class="page-intro">
 					<div class="title">
 						<h2>
 							<a href="#">News & Media</a>
@@ -128,9 +129,9 @@
 										'<a href="/people" class="author"><span class="name">' + data[i].AUTHOR.replaceAll("-", " ") + '</span><img loading="lazy" src="/images/people/' + data[i].AUTHOR + '.jpg" onerror="this.onerror=null;this.src=\'/images/people/no-picture.jpg\'" alt="' + data[i].AUTHOR.replaceAll("-", " ") + '" /></a>' +
 									'</div>'+
 								'</header>' +
-								'<div style="display: block; overflow: auto">' +
-									'<img loading="lazy" style= "margin: 0 1em 1em 0; float:left; width: 25%;" class="image featured" src="/images/news/' + data[i].ID + '.jpg" alt="' + data[i].NAME + '" />' +
-									'<p style="margin:0;">' + data[i].TEXT + '</p>' +
+								'<div class="post-body">' +
+									'<img loading="lazy" class="image featured post-thumb small" src="/images/news/' + data[i].ID + '.jpg" alt="' + data[i].NAME + '" />' +
+									'<p>' + data[i].TEXT + '</p>' +
 								'</div>' +
 							'</article>'
 					));

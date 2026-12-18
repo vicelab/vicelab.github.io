@@ -19,8 +19,9 @@
 <head>
 	<title>VICE Lab</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="stylesheet" href="assets/css/vicelab.css" />
 </head>
 
 <body class="is-preload">
@@ -85,7 +86,7 @@
 						</h2>
 					</div>
 				</header>
-				<a href="about" class="image featured" style="box-shadow: 5px 5px 25px -5px rgba(0, 0, 0, 0.45);">
+				<a href="about" class="image featured shadowed">
 					<img src="images/pic01.jpg" alt="" />
 				</a>
 				<div id="about"></div>
@@ -108,11 +109,11 @@
 		<section id="sidebar">
 			<section id="intro">
 				<center>
-					<img src="images/logo.png" style="height:7.6em" alt="" />
-					<pre><code style="padding: .75em .5em; font-size: .85em;">vicelab <- lab(viers ~ (info + cons + env))</code></pre>
+					<img src="images/logo.png" class="intro-logo" alt="VICE Lab logo" />
+					<pre><code class="intro-code">vicelab <- lab(viers ~ (info + cons + env))</code></pre>
 				</center>
 			</section>
-			<section style="border-top: 0px; margin: 0em; padding: 0em">
+			<section class="section-flush">
 				<div class="mini-posts" id="projects">
 				</div>
 			</section>
@@ -179,9 +180,9 @@
 												'<a href="/people" class="author"><span class="name">' + data[i].AUTHOR.replaceAll("-", " ") + '</span><img loading="lazy" src="/images/people/' + data[i].AUTHOR + '.jpg" onerror="this.onerror=null;this.src=\'/images/people/no-picture.jpg\'" alt="' + data[i].AUTHOR.replaceAll("-", " ") + '" /></a>' +
 											'</div>'+
 										'</header>' +
-										'<div style="display: block; overflow: auto">' +
-											'<img loading="lazy" style= "margin: 0 1em 1em 0; float:left; width: 35%;" class="image featured" src="/images/news/' + data[i].ID + '.jpg" alt="' + data[i].NAME + '" />' +
-											'<p style="margin:0;">' + data[i].TEXT + '</p>' +
+										'<div class="post-body">' +
+											'<img loading="lazy" class="image featured post-thumb" src="/images/news/' + data[i].ID + '.jpg" alt="' + data[i].NAME + '" />' +
+											'<p>' + data[i].TEXT + '</p>' +
 										'</div>' +
 									'</article>'
 								));

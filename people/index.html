@@ -21,8 +21,9 @@
 		People ~ VICE Lab
 	</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
 	<link rel="stylesheet" href="../assets/css/main.css" />
+	<link rel="stylesheet" href="../assets/css/vicelab.css" />
 </head>
 
 <body class="single is-preload">
@@ -89,18 +90,17 @@
 					</div>
 				</header>
 				&nbsp;
-				<div style="display: block; float:left" id="scientists"></div>
 				<div id="people"></div>
 				<div id="people-modal" class="modal">
-					<img id="modal-image" class="image featured" style="box-shadow: 5px 5px 25px -5px rgba(0, 0, 0, 0.45); margin:3em; width:25%; float:left"
-					 src="../images/people/josh-viers.jpg">
-					<h2 class="namePosition" id="modal-name" style="margin:3em; color:white">
+					<img id="modal-image" class="image featured modal-photo"
+					 src="../images/people/josh-viers.jpg" alt="">
+					<h2 class="namePosition modal-text" id="modal-name">
 						Josh Viers
 					</h2>
-					<h3 id="modal-title" style="margin:3em; color:white">
+					<h3 id="modal-title" class="modal-text">
 						Director
 					</h3>
-					<p id="modal-biography" style="margin:3em; color:white">
+					<p id="modal-biography" class="modal-text">
 						...
 					</p>
 				</div>
@@ -160,7 +160,7 @@
 						}
 					}
 					if (related_news != "") {
-						biography.innerHTML += '<h3 style="margin:3em; color:white">Related News</h3>' + related_news;
+						biography.innerHTML += '<h3 class="modal-text">Related News</h3>' + related_news;
 					}
 
 					var related_projects = "";
@@ -173,7 +173,7 @@
 						}
 					}
 					if (related_projects != "") {
-						biography.innerHTML += '<h3 style="margin:3em; color:white">Related Projects</h3>' + related_projects;
+						biography.innerHTML += '<h3 class="modal-text">Related Projects</h3>' + related_projects;
 					}
 
 					var related_publications = "";
@@ -186,7 +186,7 @@
 						}
 					}
 					if (related_publications != "") {
-						biography.innerHTML += '<h3 style="margin:3em; color:white">Related Publications</h3>' + related_publications;
+						biography.innerHTML += '<h3 class="modal-text">Related Publications</h3>' + related_publications;
 					}
 				}
 			}
@@ -204,47 +204,33 @@
 			$("#footer").load("../snippets/footer.html"); /*Footer: Controlled by HTML snippet in snippets/footer.html*/
 			$.get("/people.csv").then(function (text, status, xhr) {
 				data = $.csv.toObjects(text);
+				var sections = { "RESEARCHERS": "Researchers", "AFFILIATES": "Affiliates", "ALUMNI": "Alumni" };
+				var $grid = $('<div class="people-grid"></div>').appendTo("#people");
+				function iconLink(href, cls, label) {
+					return '<li><a href="' + href + '" class="' + cls + '"><span class="label">' + label + '</span></a></li>';
+				}
 				for (var i = 0; i < data.length; i++) {
-					switch (data[i].ID) {
-						case "RESEARCHERS":
-							$("#people").append($.parseHTML('<hr><h2>Researchers</h2><hr>'));
-							break;
-						case "AFFILIATES":
-							$("#people").append($.parseHTML('<hr><h2>Affiliates</h2><hr>'));
-							break;
-						case "ALUMNI":
-							$("#people").append($.parseHTML('<hr><h2>Alumni</h2><hr>'));
-							break;
-						default:
-							if (data[i].ID.indexOf("//") != 0) {	//ignoring people commented out in .csv file
-								var email_html = '';
-								var twitter_html = '';
-								var github_html = '';
-								if (data[i].EMAIL !== " " && data[i].EMAIL !== "") email_html = '<li><a href="mailto:' + data[i].EMAIL + '"class="fa-envelope"><span class="label">Email</span></a></li>';
-								if (data[i].TWITTER !== " " && data[i].TWITTER !== "") twitter_html = '<li><a href="' + data[i].TWITTER + '" class="fa-twitter"><span class="label">Twitter</span></a></li>';
-								if (data[i].GITHUB !== " " && data[i].GITHUB !== "") github_html = '<li><a href="' + data[i].GITHUB + '" class="fa-github"><span class="label">Github</span></a></li>';
-								if (data[i].EMAIL == "") email_html = '<li><a hidden href="mailto:' + data[i].EMAIL + '"class="fa-envelope"><span class="label">Email</span></a></li>';
-								if (data[i].TWITTER == "") twitter_html = '<li><a hidden href="' + data[i].TWITTER + '" class="fa-twitter"><span class="label">Twitter</span></a></li>';
-								if (data[i].GITHUB == "") github_html = '<li><a hidden href="' + data[i].GITHUB + '" class="fa-github"><span class="label">Github</span></a></li>';
-								if (data[i].ID == "josh-viers" || data[i].ID == "leigh-bernacchi" || data[i].ID == "nick-santos"){
-									$("#people").append(
-									$.parseHTML(
-										'<a href= "#' + data[i].ID + '">' +
-										'<div style="display:inline-block;vertical-align:top;width:15em;height:100%;"><img loading="lazy" class="image featured" style="margin: 0 0 1em 0; height: 240px; width: 240px;" src="/images/people/' + data[i].ID + '.jpg" onerror="this.onerror=null;this.src=\'/images/people/no-picture.jpg\'" alt="' + data[i].NAME + '"/><center><h2 style="height:4em">' + data[i].NAME + '</h2><br><h3>' + data[i].TITLE + '</h3><ul class="icons">' + email_html + twitter_html + github_html + '</ul></center></div>' +
-										'</a> '
-									));
-								}else{
-									$("#people").append(
-									$.parseHTML(
-										'<a href= "#' + data[i].ID + '">' +
-										'<div style="display:inline-flex; flex-wrap: wrap;vertical-align:top;width:15em;height:100%;"><img loading="lazy" class="image featured" style="margin: 0 0 1em 0; height: 240px; width: 240px;" src="/images/people/' + data[i].ID + '.jpg" onerror="this.onerror=null;this.src=\'/images/people/no-picture.jpg\'" alt="' + data[i].NAME + '"/><center><h2 style="height:4em">' + data[i].NAME + '</h2><br><h3>' + data[i].TITLE + '</h3><ul class="icons">' + email_html + twitter_html + github_html + '</ul></center></div>' +
-										'</a> '
-									));
-								}
-
-							}
-							break;
+					var person = data[i];
+					if (sections[person.ID]) {
+						$("#people").append($.parseHTML('<hr><h2>' + sections[person.ID] + '</h2><hr>'));
+						$grid = $('<div class="people-grid"></div>').appendTo("#people");
+						continue;
 					}
+					if (person.ID.indexOf("//") == 0) continue;	//ignoring people commented out in .csv file
+					var icons = '';
+					if ($.trim(person.EMAIL)) icons += iconLink('mailto:' + person.EMAIL, 'fa-envelope', 'Email');
+					if ($.trim(person.TWITTER)) icons += iconLink(person.TWITTER, 'fa-twitter', 'Twitter');
+					if ($.trim(person.GITHUB)) icons += iconLink(person.GITHUB, 'fa-github', 'Github');
+					$grid.append($.parseHTML(
+						'<div class="person-card">' +
+							'<a href="#' + person.ID + '">' +
+								'<img loading="lazy" class="image featured" src="/images/people/' + person.ID + '.jpg" onerror="this.onerror=null;this.src=\'/images/people/no-picture.jpg\'" alt="' + person.NAME + '"/>' +
+								'<h2>' + person.NAME + '</h2>' +
+								'<h3>' + person.TITLE + '</h3>' +
+							'</a>' +
+							'<ul class="icons">' + icons + '</ul>' +
+						'</div>'
+					));
 				}
 
 				loadModal(window.location.hash.substring(1));
